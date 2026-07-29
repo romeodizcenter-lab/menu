@@ -1,0 +1,474 @@
+{
+  "restaurant": {
+    "name": {
+      "he": "רומיאו קפה",
+      "en": "Romeo Café",
+      "fr": "Café Romeo",
+      "it": "Romeo Café"
+    },
+    "tagline": {
+      "he": "בית קפה כשר עכשווית בדיזנגוף סנטר",
+      "en": "Contemporary Kosher Café at Dizengoff Center",
+      "fr": "Café Kosher Contemporain au Dizengoff Center",
+      "it": "Caffè Kosher Contemporaneo al Dizengoff Center"
+    },
+    "location": "Dizengoff Center, Tel Aviv",
+    "phone": "+972-3-5551234",
+    "whatsapp": "97235551234",
+    "instagram": "@romeocafe_tlv",
+    "maps_url": "https://maps.google.com/?q=Dizengoff+Center+Tel+Aviv",
+    "kosher_certification": {
+      "he": "כשר בהשגחת הרבנות תל אביב",
+      "en": "Kosher – Rabbinate of Tel Aviv",
+      "fr": "Cachère – Rabbinat de Tel Aviv",
+      "it": "Kosher – Rabbinato di Tel Aviv"
+    }
+  },
+  "categories": [
+    {
+      "id": "breakfast",
+      "name": {
+        "he": "ארוחות בוקר",
+        "en": "Breakfast",
+        "fr": "Petits-Déjeuners",
+        "it": "Colazioni"
+      }
+    },
+    {
+      "id": "sandwiches",
+      "name": {
+        "he": "כריכים",
+        "en": "Sandwiches",
+        "fr": "Sandwichs",
+        "it": "Panini"
+      }
+    },
+    {
+      "id": "salads",
+      "name": {
+        "he": "סלטים",
+        "en": "Salads",
+        "fr": "Salades",
+        "it": "Insalate"
+      }
+    },
+    {
+      "id": "pastas",
+      "name": {
+        "he": "פסטות",
+        "en": "Pastas",
+        "fr": "Pâtes",
+        "it": "Paste"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "bkt-01",
+      "category": "breakfast",
+      "price": 79,
+      "available": true,
+      "badge": "signature",
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "בוקר רומיאו",
+        "en": "Romeo Breakfast",
+        "fr": "Petit-Déjeuner Romeo",
+        "it": "Colazione Romeo"
+      },
+      "description": {
+        "he": "ביצה לבחירה: חביתה / עין / עין הפוכה / מקושקשת. אבוקדו וסלט ירקות גינה חתוכים. מוגש עם סלט ביצים, סלט טונה, שמנת, פטה, חמאה, לחם הבית ומאפה אישי. מיץ סחוט טרי תפוזים / לימונדה וקפה הפוך קטן כלול בארוחה.",
+        "en": "Eggs to order (fried / omelette / over easy / scrambled), fresh avocado & garden salad. Served with egg salad, tuna salad, sour cream, feta, butter, house bread & pastry. Includes fresh orange juice/lemonade & small cappuccino.",
+        "fr": "Œufs au choix (au plat, omelette, retournés, brouillés), avocat et salade du jardin. Servi avec salade d'œufs, salade de thon, crème fraîche, feta, beurre, pain maison et viennoiserie. Jus frais (orange/citronnade) et petit cappuccino inclus.",
+        "it": "Uova a scelta (all'occhio di bue, frittata, girate, strapazzate), avocado e insalata fresca. Servito con insalata di uova, insalata di tonno, panna acida, feta, burro, pane della casa e sfoglia. Succo fresco (arancia/limonata) e cappuccino piccolo inclusi."
+      },
+      "customizations": [
+        {
+          "name": {
+            "he": "בצל מקורמל, עשבי תיבול, גאודה",
+            "en": "Caramelized onion, herbs, gouda",
+            "fr": "Oignons caramélisés, herbes, gouda",
+            "it": "Cipolla caramellata, erbe, gouda"
+          },
+          "price": 5
+        },
+        {
+          "name": {
+            "he": "סלמון מעושן",
+            "en": "Smoked salmon",
+            "fr": "Saumon fumé",
+            "it": "Salmone affumicato"
+          },
+          "price": 13
+        },
+        {
+          "name": {
+            "he": "תוספת ביצה",
+            "en": "Extra egg",
+            "fr": "Œuf supplémentaire",
+            "it": "Uovo extra"
+          },
+          "price": 5
+        }
+      ]
+    },
+    {
+      "id": "bkt-02",
+      "category": "breakfast",
+      "price": 63,
+      "available": true,
+      "badge": "popular",
+      "icons": ["🌶️", "🌱"],
+      "image": "https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "השקשוקה הלוהטת של רומיאו",
+        "en": "Romeo's Sizzling Shakshuka",
+        "fr": "Shakshuka Brûlante de Romeo",
+        "it": "Shakshuka Saporita di Romeo"
+      },
+      "description": {
+        "he": "מוגש עם חלילה, לחם הבית, סלט ירקות גינה וטחינה.",
+        "en": "Served with traditional challah bread, house bread, garden vegetable salad, and tahini.",
+        "fr": "Servie avec pain challah traditionnel, pain maison, salade de légumes du jardin et tahini.",
+        "it": "Servita con challah tradizionale, pane della casa, insalata di verdure dell'orto e tahina."
+      }
+    },
+    {
+      "id": "bkt-03",
+      "category": "breakfast",
+      "price": 45,
+      "available": true,
+      "badge": null,
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "קערת מוזלי",
+        "en": "Muesli Bowl",
+        "fr": "Bol de Muesli",
+        "it": "Ciotola di Muesli"
+      },
+      "description": {
+        "he": "יוגורט בקר, גרנולה, פירות העונה, אוכמניות ודבש.",
+        "en": "Cow's milk yogurt, granola, seasonal fresh fruits, blueberries, and honey.",
+        "fr": "Yaourt au lait de vache, granola, fruits de saison, myrtilles et miel.",
+        "it": "Yogurt di latte vaccino, granola, frutta di stagione, mirtilli e miele."
+      }
+    },
+    {
+      "id": "bkt-04",
+      "category": "breakfast",
+      "price": 58,
+      "available": true,
+      "badge": "popular",
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "חצי קרואסון אבוקדו",
+        "en": "Half Avocado Croissant",
+        "fr": "Demi-Croissant à l'Avocat",
+        "it": "Mezzo Croissant all'Avocado"
+      },
+      "description": {
+        "he": "אבוקדו טרי, ביצה עלומה, סלטר רוקט, בצל סגול, צ׳ילי ופרמזן.",
+        "en": "Fresh avocado, poached egg, arugula salad, red onion, chili, and shaved parmesan.",
+        "fr": "Avocat frais, œuf poché, salade de roquette, oignon rouge, piment et parmesan.",
+        "it": "Avocado fresco, uovo in camicia, rucola, cipolla rossa, peperoncino e parmigiano."
+      }
+    },
+    {
+      "id": "sdw-01",
+      "category": "sandwiches",
+      "price": 25,
+      "available": true,
+      "badge": null,
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "כריך חביתת ירק, שמנת וירקות טריים בחלה אישית",
+        "en": "Herb Omelette & Cream Cheese Challah",
+        "fr": "Omelette aux Herbes en Challah",
+        "it": "Panino Omelette alle Erbe in Challah"
+      },
+      "description": {
+        "he": "חביתת עשבי תיבול טריים, גבינת שמנת עשירה וירקות גינה פריכים בחלה אישית רכה.",
+        "en": "Fresh herb omelette, cream cheese, and crisp garden vegetables in personal challah bread.",
+        "fr": "Omelette aux herbes fraîches, fromage à la crème et légumes du jardin dans un pain challah.",
+        "it": "Omelette alle erbe fresche, formaggio spalmabile e verdure croccanti in challah monoporzione."
+      }
+    },
+    {
+      "id": "sdw-02",
+      "category": "sandwiches",
+      "price": 35,
+      "available": true,
+      "badge": "popular",
+      "icons": [],
+      "image": "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "בייגל סלמון, שמנת וירקות טריים",
+        "en": "Smoked Salmon & Cream Cheese Bagel",
+        "fr": "Bagel Saumon Fumé",
+        "it": "Bagel al Salmone Affumicato"
+      },
+      "description": {
+        "he": "סלמון מעושן איכותי, גבינת שמנת וירקות גינה טריים בבייגל חם.",
+        "en": "Smoked salmon, cream cheese, and fresh crisp vegetables in a toasted bagel.",
+        "fr": "Saumon fumé, crème fraîche et légumes croquants dans un bagel chaud.",
+        "it": "Salmone affumicato, formaggio fresco spalmabile e verdure croccanti in un bagel caldo."
+      }
+    },
+    {
+      "id": "sdw-03",
+      "category": "sandwiches",
+      "price": 25,
+      "available": true,
+      "badge": null,
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "סלט ביצים קלאסי ובצל מקורמל",
+        "en": "Classic Egg Salad & Caramelized Onion",
+        "fr": "Salade d'Œufs & Oignons Caramélisés",
+        "it": "Insalata di Uova e Cipolla Caramellata"
+      },
+      "description": {
+        "he": "סלט ביצים עשיר במרקם קלאסי עם נגיעות בצל מקורמל מתקתק.",
+        "en": "Rich classic egg salad with sweet caramelized onions.",
+        "fr": "Salade d'œufs classique et onctueuse aux oignons caramélisés.",
+        "it": "Insalata di uova classica con cipolle caramellate dolci."
+      }
+    },
+    {
+      "id": "sdw-04",
+      "category": "sandwiches",
+      "price": 25,
+      "available": true,
+      "badge": null,
+      "icons": [],
+      "image": "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "כריך סלט טונה וירקות טריים",
+        "en": "Tuna Salad & Fresh Vegetables Sandwich",
+        "fr": "Sandwich Salade de Thon & Légumes",
+        "it": "Panino Insalata di Tonno e Verdure"
+      },
+      "description": {
+        "he": "סלט טונה איכותי בליווי ירקות גינה פריכים ורעננים.",
+        "en": "Tuna salad with fresh, crisp garden vegetables.",
+        "fr": "Salade de thon savoureuse et légumes frais du jardin.",
+        "it": "Insalata di tonno con verdure fresche e croccanti."
+      }
+    },
+    {
+      "id": "sdw-05",
+      "category": "sandwiches",
+      "price": 29,
+      "available": true,
+      "badge": null,
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "מחמצת עגבניות שרי, פסטו ומוצרלה",
+        "en": "Cherry Tomato, Pesto & Mozzarella Sourdough",
+        "fr": "Pain Levain Tomates Cerises, Pesto & Mozzarella",
+        "it": "Lievito Madre Pomodorini, Pesto e Mozzarella"
+      },
+      "description": {
+        "he": "לחם מחמצת נאפה במקום, עגבניות שרי, רוטב פסטו ירוק ועלי מוצרלה טריים.",
+        "en": "Artisanal sourdough bread, cherry tomatoes, basil pesto, and fresh mozzarella.",
+        "fr": "Pain au levain artisanal, tomates cerises, pesto de basilic et mozzarella fraîche.",
+        "it": "Pane a lievitazione naturale, pomodorini, pesto al basilico e mozzarella fresca."
+      }
+    },
+    {
+      "id": "sdw-06",
+      "category": "sandwiches",
+      "price": 31,
+      "available": true,
+      "badge": null,
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "מחמצת אבוקדו וביצה קשה",
+        "en": "Avocado & Hard-Boiled Egg Sourdough",
+        "fr": "Pain Levain Avocat & Œuf Dur",
+        "it": "Lievito Madre Avocado e Uovo Sodo"
+      },
+      "description": {
+        "he": "לחם מחמצת, אבוקדו טרי פרוס וביצה קשה.",
+        "en": "Artisanal sourdough bread with fresh sliced avocado and hard-boiled egg.",
+        "fr": "Pain au levain avec avocat frais tranché et œuf dur.",
+        "it": "Pane a lievitazione naturale con avocado fresco e uovo sodo."
+      }
+    },
+    {
+      "id": "sdw-07",
+      "category": "sandwiches",
+      "price": 28,
+      "available": true,
+      "badge": "popular",
+      "icons": ["🌶️"],
+      "image": "https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "כריך שקשוקת רומיאו לוהטת בחלה אישית",
+        "en": "Romeo's Hot Shakshuka Challah Sandwich",
+        "fr": "Sandwich Shakshuka en Challah",
+        "it": "Panino Shakshuka in Challah"
+      },
+      "description": {
+        "he": "השקשוקה המפורסמת של רומיאו בתוך חלה אישית טרייה וחמה.",
+        "en": "Romeo's famous sizzling shakshuka served inside a fresh personal challah bread.",
+        "fr": "La célèbre shakshuka de Romeo servie dans un pain challah individuel.",
+        "it": "La famosa shakshuka saporita di Romeo servita in una challah calda."
+      }
+    },
+    {
+      "id": "sld-01",
+      "category": "salads",
+      "price": 49,
+      "available": true,
+      "badge": null,
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "סלט יווני",
+        "en": "Greek Salad",
+        "fr": "Salade Grecque",
+        "it": "Insalata Greca"
+      },
+      "description": {
+        "he": "עגבניות, חצאי עגבניות שרי, בצל סגול, מלפפון, זיתי קלמטה, קוביות בולגרית.",
+        "en": "Tomatoes, cherry tomatoes, red onion, cucumber, Kalamata olives, and cubed feta cheese.",
+        "fr": "Tomates, tomates cerises, oignon rouge, concombre, olives Kalamata et cubes de feta.",
+        "it": "Pomodori, pomodorini, cipolla rossa, cetriolo, olive Kalamata e cubetti di feta."
+      }
+    },
+    {
+      "id": "sld-02",
+      "category": "salads",
+      "price": 56,
+      "available": true,
+      "badge": "popular",
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "סלט קיסר",
+        "en": "Caesar Salad",
+        "fr": "Salade César",
+        "it": "Insalata Caesar"
+      },
+      "description": {
+        "he": "חסה קיסר, בצל סגול, קרוטונים ופרמזן ברוטב קיסר טרי.",
+        "en": "Romaine lettuce, red onion, garlic croutons, and parmesan in fresh Caesar dressing.",
+        "fr": "Laitue romaine, oignon rouge, croûtons et parmesan, sauce César maison.",
+        "it": "Lattuga romana, cipolla rossa, crostini e parmigiano con condimento Caesar fresco."
+      }
+    },
+    {
+      "id": "sld-03",
+      "category": "salads",
+      "price": 58,
+      "available": true,
+      "badge": "signature",
+      "icons": ["🌱", "🌶️"],
+      "image": "https://images.unsplash.com/photo-1592417817098-8f3d6ef23a81?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "סלט עגבניות שרי ומוצרלה ברוטב פסטו",
+        "en": "Cherry Tomato, Mozzarella & Pesto Salad",
+        "fr": "Salade Tomates Cerises, Mozzarella & Pesto",
+        "it": "Insalata Pomodorini, Mozzarella e Pesto"
+      },
+      "description": {
+        "he": "חצאי עגבניות שרי, בצל סגול, זיתי קלמטה, צ׳ילי, אורגנו, בזיליקום וקרעי מוצרלה.",
+        "en": "Halved cherry tomatoes, red onion, Kalamata olives, chili, oregano, fresh basil, and torn mozzarella.",
+        "fr": "Tomates cerises, oignon rouge, olives Kalamata, piment, origan, basilic frais et mozzarella effilochée.",
+        "it": "Pomodorini, cipolla rossa, olive Kalamata, peperoncino, origano, basilico e sfilacci di mozzarella."
+      }
+    },
+    {
+      "id": "pst-01",
+      "category": "pastas",
+      "price": 60,
+      "available": true,
+      "badge": null,
+      "icons": ["🌶️", "🌱"],
+      "image": "https://images.unsplash.com/photo-1621996346565-e3d5d6281322?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "פנה ארביאטה מוצרלה",
+        "en": "Penne Arrabbiata & Mozzarella",
+        "fr": "Penne Arrabbiata & Mozzarella",
+        "it": "Penne all'Arrabbiata e Mozzarella"
+      },
+      "description": {
+        "he": "פסטה פנה ברוטב עגבניות פיקנטי, זיתי קלמטה ומוצרלה.",
+        "en": "Penne pasta in a spicy tomato sauce with Kalamata olives and melted mozzarella.",
+        "fr": "Penne en sauce tomate pimentée, olives Kalamata et mozzarella fondante.",
+        "it": "Penne al sugo di pomodoro piccante con olive Kalamata e mozzarella."
+      }
+    },
+    {
+      "id": "pst-02",
+      "category": "pastas",
+      "price": 61,
+      "available": true,
+      "badge": "signature",
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "פנה שמנת פטריות וכמהין",
+        "en": "Penne Mushroom, Truffle & Cream",
+        "fr": "Penne Crème de Champignons & Truffe",
+        "it": "Penne Crema di Funghi e Tartufo"
+      },
+      "description": {
+        "he": "פסטה פנה ברוטב שמנת פטריות, פטריות פורטובלו, כמהין וטימין.",
+        "en": "Penne pasta in rich mushroom cream sauce, portobello mushrooms, black truffle, and fresh thyme.",
+        "fr": "Penne sauce crème aux champignons, portobello, truffe noire et thym frais.",
+        "it": "Penne in crema di funghi, funghi portobello, tartufo nero e timo fresco."
+      }
+    },
+    {
+      "id": "pst-03",
+      "category": "pastas",
+      "price": 59,
+      "available": true,
+      "badge": "popular",
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "פנה רוזה",
+        "en": "Penne Rosa",
+        "fr": "Penne Sauce Rosée",
+        "it": "Penne Alla Rosa"
+      },
+      "description": {
+        "he": "פסטה פנה ברוטב עגבניות, שמנת ופרמזן.",
+        "en": "Penne pasta in tomato-cream sauce topped with aged parmesan.",
+        "fr": "Penne sauce tomate-crème avec parmesan affiné.",
+        "it": "Penne in salsa rosa (pomodoro e panna) con parmigiano stagionato."
+      }
+    },
+    {
+      "id": "pst-04",
+      "category": "pastas",
+      "price": 55,
+      "available": true,
+      "badge": null,
+      "icons": ["🌱"],
+      "image": "https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=600&q=80",
+      "name": {
+        "he": "ספגטי פומודורו",
+        "en": "Spaghetti Pomodoro",
+        "fr": "Spaghetti Pomodoro",
+        "it": "Spaghetti al Pomodoro"
+      },
+      "description": {
+        "he": "ספגטי קלאסי ברוטב עגבניות, שמן זית, שום ובזיליקום.",
+        "en": "Classic spaghetti in rich tomato sauce, extra virgin olive oil, garlic, and fresh basil.",
+        "fr": "Spaghetti classiques, sauce tomate, huile d'olive extra vierge, ail et basilic.",
+        "it": "Spaghetti classici al sugo di pomodoro, olio extravergine d'oliva, aglio e basilico."
+      }
+    }
+  ]
+}

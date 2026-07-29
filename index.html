@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Romeo Café | רומיאו קפה - Digital Menu</title>
+  
+  <!-- Web Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* CSS Standard & Custom Variables */
+    :root {
+      --color-terracotta: #C85A32;
+      --color-terracotta-dark: #A0401C;
+      --color-sage: #5B7065;
+      --color-olive: #3D4A41;
+      --color-bordeaux: #5C1D24;
+      --color-gold: #D4AF37;
+      --color-warm-ivory: #FAF8F5;
+      --color-sand-beige: #F4EFE6;
+      --color-charcoal: #2B2927;
+      --color-card-bg: #FFFFFF;
+      --color-soft-gray: #EAE6DF;
+      
+      --font-hebrew: 'Rubik', sans-serif;
+      --font-latin-serif: 'Playfair Display', Georgia, serif;
+      --font-latin-sans: 'Inter', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--color-warm-ivory);
+      color: var(--color-charcoal);
+      font-family: var(--font-hebrew);
+      line-height: 1.5;
+      padding-bottom: 80px;
+    }
+
+    [dir="ltr"] body {
+      font-family: var(--font-latin-sans);
+    }
+
+    [dir="ltr"] .serif-title {
+      font-family: var(--font-latin-serif);
+    }
+
+    /* Landing Screen (Language Selector Modal/Overlay) */
+    #welcome-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--color-bordeaux);
+      color: #FFFFFF;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+
+    #welcome-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--color-gold);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      font-size: 15px;
+      color: var(--color-sand-beige);
+      margin-bottom: 32px;
+      max-width: 280px;
+    }
+
+    .kosher-badge-welcome {
+      display: inline-block;
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      margin-bottom: 40px;
+    }
+
+    .lang-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: #FFFFFF;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lang-btn:active {
+      background: var(--color-terracotta);
+      border-color: var(--color-terracotta);
+      transform: scale(0.98);
+    }
+
+    /* Main App Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      background: var(--color-bordeaux);
+      color: #FFFFFF;
+      z-index: 100;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .header-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--color-gold);
+    }
+
+    .header-lang-switch {
+      background: rgba(255,255,255,0.15);
+      border: none;
+      color: #FFF;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Category Nav Bar */
+    .category-nav {
+      position: sticky;
+      top: 57px;
+      background: var(--color-warm-ivory);
+      z-index: 90;
+      padding: 12px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      border-bottom: 1px solid var(--color-soft-gray);
+    }
+
+    .category-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-chip {
+      white-space: nowrap;
+      padding: 8px 16px;
+      border-radius: 20px;
+      background-color: var(--color-sand-beige);
+      color: var(--color-charcoal);
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-chip.active {
+      background-color: var(--color-terracotta);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Menu List & Cards */
+    .menu-container {
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 24px 0 16px 0;
+      color: var(--color-bordeaux);
+      border-bottom: 2px solid var(--color-terracotta);
+      padding-bottom: 6px;
+      display: inline-block;
+    }
+
+    .item-card {
+      background: var(--color-card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+      border: 1px solid var(--color-soft-gray);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .item-card.sold-out {
+      opacity: 0.6;
+      filter: grayscale(0.8);
+    }
+
+    .sold-out-overlay {
+      position: absolute;
+      top: 12px;
+      inset-inline-end: 12px;
+      background: var(--color-charcoal);
+      color: #FFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .item-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background-color: var(--color-sand-beige);
+    }
+
+    .item-content {
+      padding: 16px;
+    }
+
+    .item-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .item-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-charcoal);
+    }
+
+    .item-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--color-terracotta);
+      white-space: nowrap;
+    }
+
+    .item-badge {
+      display: inline-block;
+      background-color: var(--color-sand-beige);
+      color: var(--color-terracotta-dark);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .item-description {
+      font-size: 13.5px;
+      color: #555555;
+      margin-bottom: 12px;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-tag {
+      font-size: 14px;
+      background: var(--color-warm-ivory);
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--color-soft-gray);
+    }
+
+    .customizations-list {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px stroke var(--color-soft-gray);
+      font-size: 12.5px;
+      color: var(--color-olive);
+    }
+
+    .custom-item {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+
+    /* Allergen Legend Note */
+    .allergen-notice {
+      background: var(--color-sand-beige);
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      color: var(--color-charcoal);
+      margin: 32px 0 16px 0;
+      text-align: center;
+    }
+
+    /* Footer */
+    .app-footer {
+      background: var(--color-charcoal);
+      color: #FFFFFF;
+      padding: 32px 20px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .footer-title {
+      font-size: 18px;
+      color: var(--color-gold);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 20px 0;
+    }
+
+    .action-btn {
+      background: var(--color-terracotta);
+      color: #FFF;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pdf-download-btn {
+      background: transparent;
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold);
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Screen di Selezione Lingua iniziale -->
+  <div id="welcome-screen">
+    <div class="brand-logo">ROMEO CAFÉ</div>
+    <div class="brand-subtitle">Dizengoff Center • Tel Aviv</div>
+    <div class="kosher-badge-welcome">כשר למהדרין • Kosher</div>
+    
+    <div class="lang-selector-grid">
+      <button class="lang-btn" onclick="selectLanguage('he')">
+        <span>עברית</span>
+      </button>
+      <button class="lang-btn" onclick="selectLanguage('en')">
+        <span>English</span>
+      </button>
+      <button class="lang-btn" onclick="selectLanguage('fr')">
+        <span>Français</span>
+      </button>
+      <button class="lang-btn" onclick="selectLanguage('it')">
+        <span>Italiano</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Header App Leggero -->
+  <header class="app-header">
+    <div class="header-title" id="header-brand">ROMEO CAFÉ</div>
+    <button class="header-lang-switch" onclick="showLangSelector()">
+      🌐 <span id="current-lang-code">HE</span>
+    </button>
+  </header>
+
+  <!-- 3. Navigazione Categorie Sticky -->
+  <nav class="category-nav" id="category-nav">
+    <!-- Generato dinamicamente via JS -->
+  </nav>
+
+  <!-- 4. Contenitore Menu Principale -->
+  <main class="menu-container" id="menu-container">
+    <!-- Contenuto generato via JS -->
+  </main>
+
+  <!-- 5. Footer con Info Utili & Pulsanti Azione -->
+  <footer class="app-footer">
+    <div class="footer-title">ROMEO CAFÉ / רומיאו קפה</div>
+    <p>Dizengoff Center, Tel Aviv</p>
+    <p id="kosher-text">כשר למהדרין בהשגחת הרבנות תל אביב</p>
+    
+    <div class="footer-actions">
+      <a href="tel:+97235551234" class="action-btn">📞 Call Us</a>
+      <a href="https://maps.google.com/?q=Dizengoff+Center+Tel+Aviv" target="_blank" class="action-btn">📍 Maps</a>
+    </div>
+
+    <div>
+      <a href="cafe_romeo_hebrew_print.pdf" download class="action-btn pdf-download-btn">
+        📄 הורדת תפריט להדפסה (PDF)
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Data Store Integrato
+    const MENU_DATA = {
+      categories: [
+        { id: "breakfast", name: { he: "ארוחות בוקר", en: "Breakfast", fr: "Petits-Déjeuners", it: "Colazioni" } },
+        { id: "sandwiches", name: { he: "כריכים", en: "Sandwiches", fr: "Sandwichs", it: "Panini" } },
+        { id: "salads", name: { he: "סלטים", en: "Salads", fr: "Salades", it: "Insalate" } },
+        { id: "pastas", name: { he: "פסטות", en: "Pastas", fr: "Pâtes", it: "Paste" } }
+      ],
+      items: [
+        {
+          id: "bkt-01",
+          category: "breakfast",
+          price: 79,
+          available: true,
+          badge: "signature",
+          icons: ["🌱"],
+          image: "https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&w=600&q=80",
+          name: { he: "בוקר רומיאו", en: "Romeo Breakfast", fr: "Petit-Déjeuner Romeo", it: "Colazione Romeo" },
+          description: {
+            he: "ביצה לבחירה, אבוקדו וסלט ירקות. מוגש עם סלט ביצים, סלט טונה, שמנת, פטה, חמאה, לחם הבית ומאפה. כולל מיץ סחוט וקפה.",
+            en: "Eggs to order, fresh avocado & garden salad. Served with egg salad, tuna salad, sour cream, feta, house bread & pastry. Includes juice & coffee.",
+            fr: "Œufs au choix, avocat & salade du jardin. Servi avec salade d'œufs, thon, crème fraîche, feta, pain maison & viennoiserie. Jus & café inclus.",
+            it: "Uova a scelta, avocado fresco e insalata. Servito con insalata di uova, insalata di tonno, panna acida, feta, pane della casa e sfoglia. Succo e caffè inclusi."
+          },
+          customizations: [
+            { name: { he: "תוספת סלמון מעושן", en: "Smoked salmon", fr: "Saumon fumé", it: "Salmone affumicato" }, price: 13 },
+            { name: { he: "תוספת גאודה / בצל מקורמל", en: "Gouda / Caramelized onion", fr: "Gouda / Oignons caramélisés", it: "Gouda / Cipolla caramellata" }, price: 5 }
+          ]
+        },
+        {
+          id: "bkt-02",
+          category: "breakfast",
+          price: 63,
+          available: true,
+          badge: "popular",
+          icons: ["🌶️", "🌱"],
+          image: "https://images.unsplash.com/photo-1590412200988-a436970781fa?auto=format&fit=crop&w=600&q=80",
+          name: { he: "השקשוקה הלוהטת של רומיאו", en: "Romeo's Sizzling Shakshuka", fr: "Shakshuka Brûlante de Romeo", it: "Shakshuka Saporita di Romeo" },
+          description: {
+            he: "מוגש עם חלילה, לחם הבית, סלט ירקות גינה וטחינה.",
+            en: "Served with traditional challah bread, house bread, garden vegetable salad, and tahini.",
+            fr: "Servie avec pain challah traditionnel, pain maison, salade de légumes du jardin et tahini.",
+            it: "Servita con challah tradizionale, pane della casa, insalata di verdure dell'orto e tahina."
+          }
+        },
+        {
+          id: "sdw-01",
+          category: "sandwiches",
+          price: 35,
+          available: true,
+          badge: null,
+          icons: [],
+          image: "https://images.unsplash.com/photo-1509722747041-616f39b57569?auto=format&fit=crop&w=600&q=80",
+          name: { he: "בייגל סלמון מעושן", en: "Smoked Salmon Bagel", fr: "Bagel Saumon Fumé", it: "Bagel al Salmone Affumicato" },
+          description: {
+            he: "סלמון מעושן, שמנת וירקות טריים בבייגל חם.",
+            en: "Smoked salmon, cream cheese, and fresh crisp vegetables in a warm bagel.",
+            fr: "Saumon fumé, crème fraîche et légumes croquants dans un bagel chaud.",
+            it: "Salmone affumicato, formaggio fresco spalmabile e verdure croccanti."
+          }
+        },
+        {
+          id: "pst-01",
+          category: "pastas",
+          price: 61,
+          available: true,
+          badge: "signature",
+          icons: ["🌱"],
+          image: "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=600&q=80",
+          name: { he: "פנה שמנת פטריות וכמהין", en: "Penne Cream & Truffle", fr: "Penne Crème de Champignons", it: "Penne Crema di Funghi e Tartufo" },
+          description: {
+            he: "פסטה פנה ברוטב שמנת פטריות, פטריות פורטובלו, כמהין וטימין.",
+            en: "Penne pasta in rich mushroom cream sauce, portobello mushrooms, black truffle, and fresh thyme.",
+            fr: "Penne sauce crème aux champignons, portobello, truffe noire et thym frais.",
+            it: "Penne in crema di funghi, funghi portobello, tartufo nero e timo fresco."
+          }
+        }
+      ]
+    };
+
+    let currentLang = localStorage.getItem('romeo_lang') || 'he';
+
+    function initApp() {
+      if (localStorage.getItem('romeo_lang')) {
+        document.getElementById('welcome-screen').classList.add('hidden');
+      }
+      applyLanguage(currentLang);
+    }
+
+    function selectLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('romeo_lang', lang);
+      document.getElementById('welcome-screen').classList.add('hidden');
+      applyLanguage(lang);
+    }
+
+    function showLangSelector() {
+      document.getElementById('welcome-screen').classList.remove('hidden');
+    }
+
+    function applyLanguage(lang) {
+      const isRTL = lang === 'he';
+      document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+      document.documentElement.lang = lang;
+      document.getElementById('current-lang-code').innerText = lang.toUpperCase();
+
+      renderNav();
+      renderMenu();
+    }
+
+    function renderNav() {
+      const navContainer = document.getElementById('category-nav');
+      navContainer.innerHTML = MENU_DATA.categories.map((cat, idx) => `
+        <button class="cat-chip ${idx === 0 ? 'active' : ''}" onclick="scrollToCategory('${cat.id}', this)">
+          ${cat.name[currentLang] || cat.name['en']}
+        </button>
+      `).join('');
+    }
+
+    function renderMenu() {
+      const container = document.getElementById('menu-container');
+      let html = '';
+
+      MENU_DATA.categories.forEach(cat => {
+        const catItems = MENU_DATA.items.filter(item => item.category === cat.id);
+        if (catItems.length === 0) return;
+
+        html += `<section id="sec-${cat.id}">`;
+        html += `<h2 class="section-title serif-title">${cat.name[currentLang] || cat.name['en']}</h2>`;
+
+        catItems.forEach(item => {
+          const badgeText = item.badge ? getBadgeLabel(item.badge, currentLang) : '';
+          
+          html += `
+            <article class="item-card ${!item.available ? 'sold-out' : ''}">
+              ${!item.available ? `<div class="sold-out-overlay">SOLD OUT</div>` : ''}
+              ${item.image ? `<img src="${item.image}" alt="${item.name[currentLang]}" class="item-image" loading="lazy">` : ''}
+              <div class="item-content">
+                ${badgeText ? `<span class="item-badge">${badgeText}</span>` : ''}
+                <div class="item-header-row">
+                  <h3 class="item-title">${item.name[currentLang] || item.name['en']}</h3>
+                  <span class="item-price">${item.price} ₪</span>
+                </div>
+                <p class="item-description">${item.description[currentLang] || item.description['en']}</p>
+                <div class="item-meta">
+                  ${item.icons.map(icon => `<span class="icon-tag">${icon}</span>`).join('')}
+                </div>
+                ${item.customizations ? `
+                  <div class="customizations-list">
+                    ${item.customizations.map(c => `
+                      <div class="custom-item">
+                        <span>+ ${c.name[currentLang]}</span>
+                        <span>+${c.price} ₪</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+            </article>
+          `;
+        });
+
+        html += `</section>`;
+      });
+
+      html += `
+        <div class="allergen-notice">
+          ⚠️ ${getAllergenNotice(currentLang)}
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function scrollToCategory(catId, btn) {
+      document.querySelectorAll('.cat-chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      const el = document.getElementById(`sec-${catId}`);
+      if (el) {
+        const yOffset = -120;
+        const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function getBadgeLabel(badge, lang) {
+      const labels = {
+        signature: { he: "מנת בית", en: "Signature", fr: "Spécialité", it: "Piatto Chef" },
+        popular: { he: "פופולרי", en: "Popular", fr: "Populaire", it: "Popolare" }
+      };
+      return labels[badge] ? labels[badge][lang] : '';
+    }
+
+    function getAllergenNotice(lang) {
+      const notices = {
+        he: "אנא ידעו את הצוות לגבי אלרגיות או רגישויות למזון לפני ההזמנה.",
+        en: "Please inform our staff about any food allergies or dietary restrictions.",
+        fr: "Veuillez informer notre équipe de toute allergie ou restriction alimentaire.",
+        it: "Si prega di informare il personale di eventuali allergie o intolleranze alimentari."
+      };
+      return notices[lang] || notices.en;
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
